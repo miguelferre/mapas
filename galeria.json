@@ -1,0 +1,98 @@
+{
+  "mapas": [
+    {
+      "id": "lhasa-tsangpo",
+      "serie": "rios",
+      "titulo": {
+        "es": "El Yarlung Tsangpo y el Kyi Chu",
+        "en": "The Yarlung Tsangpo and the Kyi Chu"
+      },
+      "lugar": {
+        "es": "Lhasa, Tíbet",
+        "en": "Lhasa, Tibet"
+      },
+      "anio": 2026,
+      "credito": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved · River centrelines © OpenStreetMap contributors, ODbL",
+      "ancho": 3600,
+      "alto": 1200,
+      "img": "img/lhasa-tsangpo.webp",
+      "mini": "mini/lhasa-tsangpo.webp"
+    },
+    {
+      "id": "ria-muros-noia",
+      "serie": "rias",
+      "titulo": {
+        "es": "La ría de Muros e Noia y el Tambre",
+        "en": "The Muros-Noia ria and the Tambre"
+      },
+      "lugar": {
+        "es": "Galicia",
+        "en": "Galicia, Spain"
+      },
+      "anio": 2026,
+      "credito": "Obra derivada de MDT02 CC-BY 4.0 ign.es · Obra derivada de MBAR24 2024 CC-BY-NC 4.0 ihm.es · EMODnet Digital Bathymetry (DTM 2024), created by EMODnet, owned by the EU, CC BY 4.0, doi:10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1 · Inland water © OpenStreetMap contributors, ODbL",
+      "ancho": 5000,
+      "alto": 2198,
+      "img": "img/ria-muros-noia.webp",
+      "mini": "mini/ria-muros-noia.webp"
+    },
+    {
+      "id": "carnota",
+      "serie": "rios",
+      "titulo": {
+        "es": "Boca do Río, Carnota",
+        "en": "Boca do Río, Carnota"
+      },
+      "lugar": {
+        "es": "Galicia",
+        "en": "Galicia, Spain"
+      },
+      "anio": 2026,
+      "credito": "Obra derivada de MDT02 2015 CC-BY 4.0 ign.es · River centrelines © OpenStreetMap contributors, ODbL",
+      "ancho": 1800,
+      "alto": 3200,
+      "img": "img/carnota.webp",
+      "mini": "mini/carnota.webp"
+    },
+    {
+      "id": "ahuriri",
+      "serie": "rios",
+      "titulo": {
+        "es": "El río Ahuriri",
+        "en": "The Ahuriri River"
+      },
+      "lugar": {
+        "es": "Canterbury, Nueva Zelanda",
+        "en": "Canterbury, New Zealand"
+      },
+      "anio": 2025,
+      "credito": "Canterbury LiDAR 1m DSM (2020-2023). Sourced from the LINZ Data Service and licensed by Environment Canterbury, for re-use under the Creative Commons Attribution 4.0 International licence.",
+      "ancho": 2913,
+      "alto": 2066,
+      "img": "img/ahuriri.webp",
+      "mini": "mini/ahuriri.webp"
+    },
+    {
+      "id": "ria-carta-1838",
+      "serie": "rias",
+      "titulo": {
+        "es": "La ría sobre la carta náutica de 1838",
+        "en": "The ria on the 1838 nautical chart"
+      },
+      "lugar": {
+        "es": "Ría de Muros e Noia, Galicia",
+        "en": "Muros-Noia ria, Galicia, Spain"
+      },
+      "anio": 2025,
+      "credito": "Plano de la Ría de Muros y de Noya, Ygnacio Fernández Flórez, Dirección de Hidrografía, 1838 (corregido en 1868). Museo Naval, A-10151_14. Copia digital: Ministerio de Cultura, 2010, vía Biblioteca Virtual del Patrimonio Bibliográfico, CC BY.",
+      "nota": {
+        "es": "Falta confirmar la fuente del relieve de tierra y fondo.",
+        "en": "The source of the land and seabed relief is still to be confirmed."
+      },
+      "ancho": 20866,
+      "alto": 13779,
+      "img": "img/ria-carta-1838.webp",
+      "mini": "mini/ria-carta-1838.webp"
+    }
+  ]
+}

@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mapas · Miguel Ferreiro García</title>
+<meta name="description" content="Ríos, rías y una carta náutica de 1838, dibujados con modelos de elevación, LiDAR y batimetría.">
+<link rel="preload" href="fonts/AlloVariable.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Allo 1.0.3 · Josh Puckett · SIL Open Font License 1.1 (fonts/OFL.txt). D-023 de MIA. */
+@font-face { font-family: "Allo"; src: url("fonts/AlloVariable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+
+/* Concepto: una mesa de luz oscura donde los mapas se alinean en filas justificadas
+   sin recortes; el texto es poco y va debajo de cada mapa. Tema oscuro primero. */
+:root {
+  --bg: #0e1015;        /* mesa de luz */
+  --surface: #171a21;   /* hueco de la imagen mientras carga */
+  --fg: #ebe9f2;
+  --muted: #a3a0b3;
+  --line: #2a2e39;
+  --accent: #a796f5;    /* violeta tinta del portfolio, aclarado para fondo oscuro */
+  --rond: 50;
+  --texto: "Allo", system-ui, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) { --bg: #f6f4ef; --surface: #e9e5dc; --fg: #1d1b24; --muted: #5d596a; --line: #dcd7cc; --accent: #614bc1; color-scheme: light; }
+}
+:root[data-theme="light"] { --bg: #f6f4ef; --surface: #e9e5dc; --fg: #1d1b24; --muted: #5d596a; --line: #dcd7cc; --accent: #614bc1; color-scheme: light; }
+
+/* reglas-html: títulos, párrafos, cifras, tiempos */
+h1, h2, h3 { text-wrap: balance; }
+p, li, figcaption { text-wrap: pretty; }
+.num { font-variant-numeric: tabular-nums; }
+:root {
+  --dur-rapida: 80ms; --dur-rapida-salida: 60ms;
+  --dur-lenta: 240ms; --dur-lenta-salida: 160ms;
+  --ease-entrada: cubic-bezier(.2, .9, .3, 1); --ease-salida: cubic-bezier(.4, 0, 1, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: var(--texto); font-variation-settings: "ROND" var(--rond);
+  font-size: 16px; line-height: 1.5;
+  padding-block: 0 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.cabecera {
+  max-width: 1400px; margin: 0 auto; padding-block: 40px 28px;
+  display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; align-items: end;
+}
+.cabecera h1 { margin: 0; font-size: clamp(40px, 7vw, 72px); font-weight: 700; line-height: 1; letter-spacing: -.02em; }
+.cabecera p { margin: 0; max-width: 58ch; color: var(--muted); grid-column: 1; }
+.autor { grid-column: 1; font-size: 14px; color: var(--muted); }
+.idioma {
+  grid-column: 2; grid-row: 1; align-self: start;
+  font: inherit; font-size: 14px; font-weight: 600; letter-spacing: .06em;
+  color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 999px;
+  padding: 6px 14px; cursor: pointer;
+  transition: border-color var(--dur-rapida-salida) var(--ease-salida);
+}
+.idioma:hover { border-color: var(--accent); transition: border-color var(--dur-rapida) var(--ease-entrada); }
+
+/* Filas justificadas: el ancho de cada mapa lo calcula el script desde su proporción */
+.galeria { max-width: 1400px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+.fila { display: flex; gap: 12px; }
+.mapa { margin: 0; flex: none; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.mapa button {
+  display: block; padding: 0; border: 0; background: var(--surface); cursor: zoom-in;
+  border-radius: 2px; overflow: hidden; width: 100%;
+}
+.mapa img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-lenta-salida) var(--ease-salida); }
+.mapa button:hover img { transform: scale(1.015); transition: transform var(--dur-lenta) var(--ease-entrada); }
+.mapa figcaption { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; font-size: 14px; line-height: 1.35; }
+.mapa figcaption b { font-weight: 600; }
+.mapa figcaption span { color: var(--muted); }
+
+.pie { max-width: 1400px; margin: 56px auto 0; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.pie p { margin: 0; max-width: 70ch; }
+.fuentes { flex-basis: 100%; display: flex; flex-direction: column; gap: 10px; }
+.fuentes h2 { margin: 0; font-size: 14px; font-weight: 600; color: var(--fg); letter-spacing: .02em; }
+.fuentes dl { margin: 0; display: grid; grid-template-columns: minmax(0, 16em) minmax(0, 1fr); gap: 6px 20px; font-size: 13px; line-height: 1.5; }
+.fuentes dt { color: var(--fg); }
+.fuentes dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 640px) { .fuentes dl { grid-template-columns: minmax(0, 1fr); gap: 2px; } .fuentes dd { margin-bottom: 8px; } }
+
+/* Vista a pantalla completa: siempre oscura, por elección, para mirar el mapa */
+dialog.visor {
+  --v-bg: #07080b; --v-fg: #eeedf3; --v-muted: #a9a7b6; --v-line: #2b2f3a; --v-accent: #a796f5;
+  width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; padding: 0;
+  background: var(--v-bg); color: var(--v-fg);
+  display: grid; grid-template-rows: 1fr auto;
+}
+dialog.visor:not([open]) { display: none; }
+html:has(dialog.visor[open]) { overflow: hidden; }
+dialog.visor::backdrop { background: #07080b; }
+.visor .lienzo { position: relative; min-height: 0; display: grid; place-items: center; padding: max(12px, env(safe-area-inset-top, 0px)) max(64px, env(safe-area-inset-right, 0px)) 12px max(64px, env(safe-area-inset-left, 0px)); }
+.visor .lienzo img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.visor .ficha {
+  border-top: 1px solid var(--v-line);
+  padding: 14px max(20px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
+  display: grid; grid-template-columns: 1fr auto; gap: 4px 24px; align-items: start;
+}
+.visor h2 { margin: 0; font-size: 20px; font-weight: 600; line-height: 1.25; }
+.visor .lugar { margin: 0; color: var(--v-muted); font-size: 15px; }
+.visor .credito { margin: 6px 0 0; grid-column: 1 / -1; color: var(--v-muted); font-size: 13px; line-height: 1.5; max-width: 110ch; }
+.visor .nota { margin: 4px 0 0; grid-column: 1 / -1; color: var(--v-fg); font-size: 13px; }
+.visor .nota::before { content: attr(data-etq); color: var(--v-accent); font-weight: 600; margin-right: 8px; }
+.visor .cuenta { color: var(--v-muted); font-size: 14px; grid-row: 1; grid-column: 2; }
+.visor .btn {
+  position: absolute; font: inherit; color: var(--v-fg); background: rgba(7, 8, 11, .55);
+  border: 1px solid var(--v-line); border-radius: 999px; width: 44px; height: 44px;
+  display: grid; place-items: center; cursor: pointer; font-size: 20px; line-height: 1;
+  transition: border-color var(--dur-rapida-salida) var(--ease-salida);
+}
+.visor .btn:hover { border-color: var(--v-accent); transition: border-color var(--dur-rapida) var(--ease-entrada); }
+.visor .btn:focus-visible { outline: 2px solid var(--v-accent); }
+.visor .cerrar { top: max(12px, env(safe-area-inset-top, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); }
+.visor .ant { left: max(10px, env(safe-area-inset-left, 0px)); top: 50%; translate: 0 -50%; }
+.visor .sig { right: max(10px, env(safe-area-inset-right, 0px)); top: 50%; translate: 0 -50%; }
+@media (max-width: 640px) {
+  .cabecera { padding-block: 28px 20px; }
+  .visor .lienzo { padding: max(60px, env(safe-area-inset-top, 0px)) max(8px, env(safe-area-inset-right, 0px)) 8px max(8px, env(safe-area-inset-left, 0px)); }
+  .visor .ant, .visor .sig { top: auto; bottom: 8px; translate: none; }
+  .visor .ficha { padding-bottom: max(64px, env(safe-area-inset-bottom, 0px)); }
+}
+</style>
+</head>
+<body>
+<header class="cabecera">
+  <h1 data-t="titulo">Mapas</h1>
+  <p data-t="sub">Ríos, rías y una carta náutica de 1838, dibujados con modelos de elevación, LiDAR y batimetría.</p>
+  <div class="autor"><a href="https://miguelferre.github.io/" data-t="autor" data-href-en="https://miguelferre.github.io/en/">Miguel Ferreiro García</a></div>
+  <button class="idioma" id="idioma" type="button" lang="en" aria-label="Read in English">EN</button>
+</header>
+
+<main class="galeria" id="galeria" aria-live="polite"></main>
+
+<footer class="pie">
+  <section class="fuentes" aria-labelledby="f-titulo">
+    <h2 id="f-titulo" data-t="fuentes">Fuentes de datos</h2>
+    <dl id="creditos"></dl>
+    <p><span data-t="osm">Ejes de río y agua continental: datos de mapa de</span> <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, ODbL.</p>
+  </section>
+  <p data-t="pie2">Fuente Allo, de Josh Puckett (OFL).</p>
+</footer>
+
+<dialog class="visor" id="visor" aria-labelledby="v-titulo">
+  <div class="lienzo">
+    <img id="v-img" alt="">
+    <button class="btn cerrar" id="v-cerrar" type="button" aria-label="Cerrar">✕</button>
+    <button class="btn ant" id="v-ant" type="button" aria-label="Mapa anterior">‹</button>
+    <button class="btn sig" id="v-sig" type="button" aria-label="Mapa siguiente">›</button>
+  </div>
+  <div class="ficha">
+    <h2 id="v-titulo"></h2>
+    <span class="cuenta num" id="v-cuenta"></span>
+    <p class="lugar" id="v-lugar"></p>
+    <p class="credito" id="v-credito"></p>
+    <p class="nota" id="v-nota" hidden></p>
+  </div>
+</dialog>
+
+<script>
+const TXT = {
+  es: {
+    titulo: 'Mapas',
+    sub: 'Ríos, rías y una carta náutica de 1838, dibujados con modelos de elevación, LiDAR y batimetría.',
+    autor: 'Miguel Ferreiro García',
+    fuentes: 'Fuentes de datos',
+    osm: 'Ejes de río y agua continental: datos de mapa de',
+    pie2: 'Fuente Allo, de Josh Puckett (OFL).',
+    boton: 'EN', botonAria: 'Read in English', botonLang: 'en',
+    abrir: 'Abrir a pantalla completa', cerrar: 'Cerrar', ant: 'Mapa anterior', sig: 'Mapa siguiente',
+    nota: 'Sin confirmar', error: 'No se pudo cargar la galería.',
+  },
+  en: {
+    titulo: 'Maps',
+    sub: 'Rivers, rias and an 1838 nautical chart, drawn with elevation models, LiDAR and bathymetry.',
+    autor: 'Miguel Ferreiro García',
+    fuentes: 'Data sources',
+    osm: 'River centrelines and inland water: map data from',
+    pie2: 'Allo typeface by Josh Puckett (OFL).',
+    boton: 'ES', botonAria: 'Leer en español', botonLang: 'es',
+    abrir: 'Open full screen', cerrar: 'Close', ant: 'Previous map', sig: 'Next map',
+    nota: 'Unconfirmed', error: 'The gallery could not be loaded.',
+  },
+};
+
+const $ = id => document.getElementById(id);
+const galeria = $('galeria'), visor = $('visor');
+let MAPAS = [], actual = -1;
+
+function leeIdioma() {
+  const q = new URLSearchParams(location.search).get('lang');
+  if (q === 'en' || q === 'es') return q;
+  try { const g = localStorage.getItem('mapas-lang'); if (g === 'en' || g === 'es') return g; } catch (e) {}
+  return (navigator.language || 'es').toLowerCase().startsWith('es') ? 'es' : 'en';
+}
+let lang = leeIdioma();
+
+function aplicaIdioma() {
+  const t = TXT[lang];
+  document.documentElement.lang = lang;
+  document.title = `${t.titulo} · Miguel Ferreiro García`;
+  document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t[el.dataset.t]; });
+  const autor = document.querySelector('.autor a');
+  autor.href = lang === 'en' ? autor.dataset.hrefEn : 'https://miguelferre.github.io/';
+  const b = $('idioma');
+  b.textContent = t.boton; b.setAttribute('aria-label', t.botonAria); b.lang = t.botonLang;
+  $('v-cerrar').setAttribute('aria-label', t.cerrar);
+  $('v-ant').setAttribute('aria-label', t.ant);
+  $('v-sig').setAttribute('aria-label', t.sig);
+  pinta();
+  creditos();
+  if (actual >= 0) muestra(actual);
+}
+
+// Créditos visibles sin abrir ningún mapa (la guía de atribución de OSM lo pide)
+function creditos() {
+  const dl = $('creditos');
+  dl.replaceChildren(...MAPAS.flatMap(m => {
+    const dt = document.createElement('dt'), dd = document.createElement('dd');
+    dt.textContent = m.titulo[lang]; dd.textContent = m.credito;
+    return [dt, dd];
+  }));
+}
+
+$('idioma').addEventListener('click', () => {
+  lang = lang === 'es' ? 'en' : 'es';
+  try { localStorage.setItem('mapas-lang', lang); } catch (e) {}
+  aplicaIdioma();
+});
+
+/* Filas justificadas: se llenan mapas hasta pasar del ancho con la altura objetivo,
+   y la fila se escala para que mida justo el ancho. La última solo se estira si está casi llena. */
+function filas(ancho) {
+  const hueco = 12, alto = ancho < 640 ? 200 : ancho < 1000 ? 260 : 320;
+  const res = []; let fila = [], suma = 0;
+  for (const m of MAPAS) {
+    fila.push(m); suma += m.ancho / m.alto;
+    const libre = ancho - hueco * (fila.length - 1);
+    if (suma * alto >= libre) { res.push({ fila, h: libre / suma }); fila = []; suma = 0; }
+  }
+  if (fila.length) {
+    const libre = ancho - hueco * (fila.length - 1);
+    res.push({ fila, h: suma * alto > libre * .8 ? libre / suma : Math.min(alto, libre / suma) });
+  }
+  return res;
+}
+
+function pinta() {
+  if (!MAPAS.length) return;
+  const ancho = galeria.clientWidth, t = TXT[lang];
+  anchoPintado = ancho;
+  galeria.replaceChildren(...filas(ancho).map(({ fila, h }) => {
+    const div = document.createElement('div'); div.className = 'fila';
+    for (const m of fila) {
+      const w = Math.floor(h * m.ancho / m.alto), i = MAPAS.indexOf(m);
+      const fig = document.createElement('figure'); fig.className = 'mapa'; fig.style.width = w + 'px';
+      fig.innerHTML = `<button type="button" style="height:${Math.round(h)}px" aria-label="${t.abrir}: ${m.titulo[lang]}">
+          <img src="${m.mini}" srcset="${m.mini} 640w, ${m.img} 2400w" sizes="${w}px" width="${w}" height="${Math.round(h)}" alt="${m.titulo[lang]}, ${m.lugar[lang]}" loading="${i < 3 ? 'eager' : 'lazy'}" decoding="async">
+        </button>
+        <figcaption><b></b><span class="num"></span></figcaption>`;
+      fig.querySelector('b').textContent = m.titulo[lang];
+      fig.querySelector('span').textContent = `${m.lugar[lang]} · ${m.anio}`;
+      fig.querySelector('button').addEventListener('click', () => abre(i));
+      div.append(fig);
+    }
+    return div;
+  }));
+}
+
+function muestra(i) {
+  actual = (i + MAPAS.length) % MAPAS.length;
+  const m = MAPAS[actual], t = TXT[lang];
+  const img = $('v-img');
+  img.src = m.img; img.alt = `${m.titulo[lang]}, ${m.lugar[lang]}`;
+  $('v-titulo').textContent = m.titulo[lang];
+  $('v-lugar').textContent = `${m.lugar[lang]} · ${m.anio}`;
+  $('v-credito').textContent = m.credito;
+  const nota = $('v-nota');
+  nota.hidden = !m.nota;
+  if (m.nota) { nota.dataset.etq = t.nota; nota.textContent = m.nota[lang]; }
+  $('v-cuenta').textContent = `${actual + 1} / ${MAPAS.length}`;
+  // precarga las vecinas
+  for (const d of [-1, 1]) { const v = MAPAS[(actual + d + MAPAS.length) % MAPAS.length]; new Image().src = v.img; }
+  if (location.hash !== '#' + m.id) history.replaceState(null, '', '#' + m.id);
+}
+
+function abre(i) { muestra(i); if (!visor.open) visor.showModal(); $('v-cerrar').focus(); }
+function cierra() { if (visor.open) visor.close(); }
+
+visor.addEventListener('close', () => {
+  const vuelta = galeria.querySelectorAll('.mapa button')[actual];
+  actual = -1;
+  history.replaceState(null, '', location.pathname + location.search);
+  vuelta && vuelta.focus();
+});
+$('v-cerrar').addEventListener('click', cierra);
+$('v-ant').addEventListener('click', () => muestra(actual - 1));
+$('v-sig').addEventListener('click', () => muestra(actual + 1));
+visor.addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') { e.preventDefault(); muestra(actual - 1); }
+  if (e.key === 'ArrowRight') { e.preventDefault(); muestra(actual + 1); }
+});
+// pasar el dedo en el móvil
+let x0 = null;
+visor.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+visor.addEventListener('touchend', e => {
+  if (x0 === null) return;
+  const dx = e.changedTouches[0].clientX - x0; x0 = null;
+  if (Math.abs(dx) > 50) muestra(actual + (dx < 0 ? 1 : -1));
+});
+// un clic en el fondo, fuera de la imagen, cierra
+visor.querySelector('.lienzo').addEventListener('click', e => { if (e.target === e.currentTarget) cierra(); });
+
+function desdeHash() {
+  const i = MAPAS.findIndex(m => '#' + m.id === location.hash);
+  if (i >= 0) abre(i); else cierra();
+}
+
+let espera, anchoPintado = 0;
+new ResizeObserver(() => {
+  clearTimeout(espera);
+  espera = setTimeout(() => { if (galeria.clientWidth !== anchoPintado) pinta(); }, 60);
+}).observe(galeria);
+window.addEventListener('hashchange', desdeHash);
+
+fetch('galeria.json')
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(d => { MAPAS = d.mapas; aplicaIdioma(); desdeHash(); })
+  .catch(() => { galeria.textContent = TXT[lang].error; });
+</script>
+</body>
+</html>
