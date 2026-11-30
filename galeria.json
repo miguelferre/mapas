@@ -1,6 +1,42 @@
 {
   "mapas": [
     {
+      "id": "galicia3d-satelite",
+      "serie": "relieve3d",
+      "titulo": {
+        "es": "Galicia vista desde el Atlántico",
+        "en": "Galicia seen from the Atlantic"
+      },
+      "lugar": {
+        "es": "Galicia",
+        "en": "Galicia, Spain"
+      },
+      "anio": 2026,
+      "credito": "Vertical exaggeration 7× · Produced using Copernicus WorldDEM-30 and WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved · EMODnet Digital Bathymetry (DTM 2024), CC BY 4.0 · EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2025), CC BY-NC-SA 4.0 · This image: CC BY-NC-SA 4.0",
+      "ancho": 3600,
+      "alto": 2400,
+      "img": "img/galicia3d-satelite.webp",
+      "mini": "mini/galicia3d-satelite.webp"
+    },
+    {
+      "id": "galicia3d-rotulado",
+      "serie": "relieve3d",
+      "titulo": {
+        "es": "Galicia desde el Atlántico, con altitudes y nombres",
+        "en": "Galicia from the Atlantic, with elevation and names"
+      },
+      "lugar": {
+        "es": "Galicia",
+        "en": "Galicia, Spain"
+      },
+      "anio": 2026,
+      "credito": "Vertical exaggeration 7× · Produced using Copernicus WorldDEM-30 and WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved · EMODnet Digital Bathymetry (DTM 2024), CC BY 4.0 · EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2025), CC BY-NC-SA 4.0 · Boundary and rivers © OpenStreetMap contributors, ODbL · This image: CC BY-NC-SA 4.0",
+      "ancho": 3600,
+      "alto": 2400,
+      "img": "img/galicia3d-rotulado.webp",
+      "mini": "mini/galicia3d-rotulado.webp"
+    },
+    {
       "id": "lhasa-tsangpo",
       "serie": "rios",
       "titulo": {
