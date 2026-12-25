@@ -4,7 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mapas · Miguel Ferreiro García</title>
-<meta name="description" content="Ríos, rías y una carta náutica de 1838, dibujados con modelos de elevación, LiDAR y batimetría.">
+<meta name="description" content="Siete mapas: cinco de agua (ríos, rías y una carta náutica de 1838) y dos de Galicia en relieve 3D.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Mapas · Miguel Ferreiro García">
+<meta property="og:description" content="Siete mapas: cinco de agua (ríos, rías y una carta náutica de 1838) y dos de Galicia en relieve 3D.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://miguelferre.github.io/mapas/">
+<meta property="og:image" content="https://miguelferre.github.io/mapas/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Galicia vista desde el Atlántico, en relieve 3D sobre imagen de satélite.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/AlloVariable.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Allo 1.0.3 · Josh Puckett · SIL Open Font License 1.1 (fonts/OFL.txt). D-023 de MIA. */
@@ -104,7 +114,7 @@ dialog.visor {
 dialog.visor:not([open]) { display: none; }
 html:has(dialog.visor[open]) { overflow: hidden; }
 dialog.visor::backdrop { background: #07080b; }
-.visor .lienzo { position: relative; min-height: 0; display: grid; place-items: center; padding: max(12px, env(safe-area-inset-top, 0px)) max(64px, env(safe-area-inset-right, 0px)) 12px max(64px, env(safe-area-inset-left, 0px)); }
+.visor .lienzo { position: relative; min-height: 0; display: grid; place-items: center; grid-template-rows: minmax(0, 1fr); grid-template-columns: minmax(0, 1fr); padding: max(12px, env(safe-area-inset-top, 0px)) max(64px, env(safe-area-inset-right, 0px)) 12px max(64px, env(safe-area-inset-left, 0px)); }
 .visor .lienzo img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
 .visor .ficha {
   border-top: 1px solid var(--v-line);
@@ -130,7 +140,7 @@ dialog.visor::backdrop { background: #07080b; }
 .visor .sig { right: max(10px, env(safe-area-inset-right, 0px)); top: 50%; translate: 0 -50%; }
 @media (max-width: 640px) {
   .cabecera { padding-block: 28px 20px; }
-  .visor .lienzo { padding: max(60px, env(safe-area-inset-top, 0px)) max(8px, env(safe-area-inset-right, 0px)) 8px max(8px, env(safe-area-inset-left, 0px)); }
+  .visor .lienzo { padding: max(60px, env(safe-area-inset-top, 0px)) max(8px, env(safe-area-inset-right, 0px)) 60px max(8px, env(safe-area-inset-left, 0px)); }
   .visor .ant, .visor .sig { top: auto; bottom: 8px; translate: none; }
   .visor .ficha { padding-bottom: max(64px, env(safe-area-inset-bottom, 0px)); }
 }
@@ -139,7 +149,7 @@ dialog.visor::backdrop { background: #07080b; }
 <body>
 <header class="cabecera">
   <h1 data-t="titulo">Mapas</h1>
-  <p data-t="sub">Ríos, rías y una carta náutica de 1838, dibujados con modelos de elevación, LiDAR y batimetría.</p>
+  <p data-t="sub">Galicia en 3D, ríos, rías y una carta náutica de 1838, dibujados con modelos de elevación, LiDAR, batimetría e imagen de satélite.</p>
   <div class="autor"><a href="https://miguelferre.github.io/" data-t="autor" data-href-en="https://miguelferre.github.io/en/">Miguel Ferreiro García</a></div>
   <button class="idioma" id="idioma" type="button" lang="en" aria-label="Read in English">EN</button>
 </header>

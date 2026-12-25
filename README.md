@@ -10,6 +10,7 @@ Web: https://miguelferre.github.io/mapas/ (GitHub Pages).
 |---|---|
 | `index.html` | La página: filas justificadas y vista a pantalla completa (flechas, Esc, enlace por `#id`). Sin dependencias. |
 | `galeria.json` | Los mapas: título, lugar, año, crédito, proporción y rutas. |
+| `og.jpg`, `favicon.svg` | Imagen para compartir (recorte de «Galicia vista desde el Atlántico», con su crédito; CC BY-NC-SA 4.0) e icono. |
 | `img/` | Copias WebP de 2400 px de lado largo. |
 | `mini/` | Miniaturas WebP de 640 px. |
 | `fonts/` | Allo 1.0.3 (Josh Puckett), con su licencia SIL OFL 1.1 en `fonts/OFL.txt`. |
